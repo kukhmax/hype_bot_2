@@ -1,0 +1,101 @@
+{
+ "created_utc": "2026-12-04 18:06:14",
+ "exchange": "hyperliquid",
+ "files": [
+  {
+   "file": "BTC-USDC-USDC_15m.csv",
+   "symbol": "BTC/USDC:USDC",
+   "tf": "15m",
+   "rows": 4999,
+   "from": "2026-10-13 16:15:00",
+   "to": "2026-12-04 17:45:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "358dc9eb4a588f92fe729c1dbbcec4f149b6b06c4095b85d404757a90ff42e2d"
+  },
+  {
+   "file": "BTC-USDC-USDC_1h.csv",
+   "symbol": "BTC/USDC:USDC",
+   "tf": "1h",
+   "rows": 4999,
+   "from": "2026-05-10 11:00:00",
+   "to": "2026-12-04 17:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "910d15a2e8a6a60c75f7017bcb24de3897a567df1562e26734ecb8573b5bf55b"
+  },
+  {
+   "file": "BTC-USDC-USDC_4h.csv",
+   "symbol": "BTC/USDC:USDC",
+   "tf": "4h",
+   "rows": 4999,
+   "from": "2024-08-23 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "7e35e40bcffad32d6c630d577b23bdd349946021f619e4988a5c60d275d6e347"
+  },
+  {
+   "file": "BTC-USDC-USDC_funding.csv",
+   "symbol": "BTC/USDC:USDC",
+   "tf": "funding",
+   "rows": 5000,
+   "from": "2026-05-10 11:00:00",
+   "to": "2026-12-04 18:00:00.013000",
+   "sha256": "717ec892fb4845b36b56a07143fecf144f1735e9a36b107a41f8049d75630c7c"
+  },
+  {
+   "file": "ETH-USDC-USDC_15m.csv",
+   "symbol": "ETH/USDC:USDC",
+   "tf": "15m",
+   "rows": 4999,
+   "from": "2026-10-13 16:15:00",
+   "to": "2026-12-04 17:45:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "3881f3dc54ac84614e4eda82b2f23c9966f0351f420915e3582a617356191f67"
+  },
+  {
+   "file": "ETH-USDC-USDC_1h.csv",
+   "symbol": "ETH/USDC:USDC",
+   "tf": "1h",
+   "rows": 4999,
+   "from": "2026-05-10 11:00:00",
+   "to": "2026-12-04 17:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "4b4643e298afa49f6ebd3c5ec5b9aae106bec653419d9df4b6fee8a363fa2e90"
+  },
+  {
+   "file": "ETH-USDC-USDC_4h.csv",
+   "symbol": "ETH/USDC:USDC",
+   "tf": "4h",
+   "rows": 4999,
+   "from": "2024-08-23 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "c1dfec770a754c1f348fd60661c70704de4293b87b7b76438fdcf991740cd51f"
+  },
+  {
+   "file": "SOL-USDC-USDC_4h.csv",
+   "symbol": "SOL/USDC:USDC",
+   "tf": "4h",
+   "rows": 4999,
+   "from": "2024-08-23 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "e90e025834ce3e835ac75278b33b2b77baacf4640968ef83140a8294b8a884d3"
+  },
+  {
+   "file": "SOL-USDC-USDC_funding.csv",
+   "symbol": "SOL/USDC:USDC",
+   "tf": "funding",
+   "rows": 5000,
+   "from": "2026-05-10 11:00:00",
+   "to": "2026-12-04 18:00:00.013000",
+   "sha256": "740e9875b7cbb9574af0ee3e552631e5f56c87031465d96a9664b4a6ea2f7f0d"
+  }
+ ]
+}
