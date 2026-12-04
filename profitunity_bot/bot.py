@@ -46,6 +46,17 @@ async def heartbeat(broker, minutes: float):
                  ", ".join(f"{p.symbol} {'L' if p.side == 1 else 'S'}@{p.entry:.6g}" for p in broker.positions) or "нет")
 
 
+def check_symbols(symbols, allowed):
+    """Белый список монет: HIP-3/TradFi (xyz:*, XYZ-*) и всё, чего нет в allowed_symbols, - отказ на старте."""
+    bad = []
+    for s in symbols:
+        base = s.split("/")[0]
+        if ":" in base or "-" in base or base.lower().startswith("xyz") or (allowed and base not in allowed):
+            bad.append(s)
+    if bad:
+        raise RuntimeError(f"монеты вне белого списка (market.allowed_symbols): {', '.join(bad)}")
+
+
 def build_risk(conf: dict, out_dir: str) -> RiskManager:
     known = RiskCfg.__dataclass_fields__
     kw = {k: v for k, v in conf.get("risk", {}).items() if k in known}
@@ -112,6 +123,7 @@ async def amain(args) -> None:
         broker = PaperBroker(pp, journal, state_path, chash, risk)
     else:
         symbols = mk["symbols"]
+        check_symbols(symbols, mk.get("allowed_symbols"))
         if mode == "live":                       # реальные ордера: нужен кошелёк + приватный ключ API-кошелька
             import ccxt.pro as ccxtpro
             pre = "HL_TESTNET_" if xs["testnet"] else "HL_"

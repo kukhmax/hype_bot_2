@@ -275,3 +275,12 @@ def test_control_polling_offsets_and_replies():
                 {"update_id": 6, "message": {"text": "/halt", "chat": {"id": 7}}}]]
     c = Controller(b, rm, {"X": r}, N(), "tok", "42", fetch_updates=lambda off: batches.pop(0) if batches else [])
     assert run(c.poll_once()) == 1 and c.offset == 7 and not rm.halted and "/status" in sent[0]
+
+
+def test_symbol_whitelist():
+    import pytest
+    import bot
+    bot.check_symbols(["BTC/USDC:USDC", "ZEC/USDC:USDC"], ["BTC", "ZEC"])
+    for bad in ("XYZ-NVDA/USDC:USDC", "xyz:GOLD/USDC:USDC", "DOGE/USDC:USDC"):
+        with pytest.raises(RuntimeError):
+            bot.check_symbols([bad], ["BTC", "ZEC"])

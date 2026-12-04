@@ -6,7 +6,9 @@ id = "hyperliquid"
 ws = true                      # WebSocket (watch_trades); при сбоях сам перейдёт на REST-поллинг
 
 [market]
-symbols = ["BTC/USDC:USDC", "ETH/USDC:USDC", "SOL/USDC:USDC"]  # USDC-перпы Hyperliquid
+symbols = ["BTC/USDC:USDC", "ETH/USDC:USDC", "SOL/USDC:USDC", "ZEC/USDC:USDC", "XRP/USDC:USDC", "HYPE/USDC:USDC"]  # USDC-перпы Hyperliquid
+# Белый список: бот откажется стартовать с монетой не из него. TradFi/HIP-3 (XYZ-*) на 4h убыточны (research/STAGE2_REPORT.md, ч.3)
+allowed_symbols = ["BTC", "ETH", "SOL", "ZEC", "XRP", "HYPE", "BNB", "DOGE", "AVAX", "LINK", "ADA", "SUI"]
 timeframe = "4h"               # m / h / d; для epoch-выровненных свечей (не "1w"). 1m/15m на реальных данных убыточны (research/STAGE2_REPORT.md)
 htf = "1D"                     # старший ТФ для фильтра (pandas resample), "" = выкл.
 history_bars = 1000            # свечей для прогрева (макс. 1000)
