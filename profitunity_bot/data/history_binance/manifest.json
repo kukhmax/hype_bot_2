@@ -1,0 +1,72 @@
+{
+ "created_utc": "2026-12-04 18:18:48",
+ "exchange": "binanceusdm",
+ "files": [
+  {
+   "file": "BTC-USDT-USDT_1h.csv",
+   "symbol": "BTC/USDT:USDT",
+   "tf": "1h",
+   "rows": 19999,
+   "from": "2024-08-23 11:00:00",
+   "to": "2026-12-04 17:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "a355b236dea22e6000af8770b5acda6ecbf6e6316f9fbd272ee429134ddba2ec"
+  },
+  {
+   "file": "BTC-USDT-USDT_4h.csv",
+   "symbol": "BTC/USDT:USDT",
+   "tf": "4h",
+   "rows": 15864,
+   "from": "2019-09-08 16:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "b5b60705a7e774a3568c40ce931cab9237a81685f0db108556d4a5483ab5c2ce"
+  },
+  {
+   "file": "ETH-USDT-USDT_1h.csv",
+   "symbol": "ETH/USDT:USDT",
+   "tf": "1h",
+   "rows": 19999,
+   "from": "2024-08-23 11:00:00",
+   "to": "2026-12-04 17:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "562cddc35c02262e71ed28a0433a51c520cd5b63e00ca22cbea9909e51d6bc67"
+  },
+  {
+   "file": "ETH-USDT-USDT_4h.csv",
+   "symbol": "ETH/USDT:USDT",
+   "tf": "4h",
+   "rows": 15387,
+   "from": "2019-11-27 04:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "9d93059e6d3eff85ccd8a072adb35657caaea17061c0c55ff2451f32fe790ba8"
+  },
+  {
+   "file": "SOL-USDT-USDT_1h.csv",
+   "symbol": "SOL/USDT:USDT",
+   "tf": "1h",
+   "rows": 19999,
+   "from": "2024-08-23 11:00:00",
+   "to": "2026-12-04 17:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "2e12c18bea65920ccabcb5df3f9f3f4bfa12ddf6557878fad527c8b8d0814cab"
+  },
+  {
+   "file": "SOL-USDT-USDT_4h.csv",
+   "symbol": "SOL/USDT:USDT",
+   "tf": "4h",
+   "rows": 13635,
+   "from": "2020-09-14 04:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "24d980e5016dde250d7fb2a4798b1e7d3c7356f0a58c23e27b77d6b6eaab02e5"
+  }
+ ]
+}
