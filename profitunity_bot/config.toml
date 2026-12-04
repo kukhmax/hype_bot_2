@@ -7,8 +7,8 @@ ws = true                      # WebSocket (watch_trades); при сбоях с�
 
 [market]
 symbols = ["BTC/USDC:USDC", "ETH/USDC:USDC", "SOL/USDC:USDC"]  # USDC-перпы Hyperliquid
-timeframe = "1m"               # m / h / d; для epoch-выровненных свечей (не "1w")
-htf = "15min"                  # старший ТФ для фильтра (pandas resample), "" = выкл.
+timeframe = "4h"               # m / h / d; для epoch-выровненных свечей (не "1w"). 1m/15m на реальных данных убыточны (research/STAGE2_REPORT.md)
+htf = "1D"                     # старший ТФ для фильтра (pandas resample), "" = выкл.
 history_bars = 1000            # свечей для прогрева (макс. 1000)
 
 # Параметры - стартовые. Подберите своими через optimize.py (walk-forward).
@@ -17,7 +17,7 @@ teeth_filter = true            # фрактал выше/ниже Зубов в 
 regime = "hungry_or_asleep"    # any | hungry | hungry_or_asleep
 mouth_k = 0.5                  # ширина пасти > k * ATR => "голоден"
 max_risk_atr = 3.0             # пропуск, если стоп дальше N*ATR (0 = выкл.)
-use_ao = true
+use_ao = false                 # решение по цифрам этапа 2: AO значимо ничего не добавляет (research/STAGE2_REPORT.md)
 use_zone = "not_against"       # none | not_against | with (зоны AO+AC)
 use_htf = true
 max_pos = 3                    # каскад: максимум позиций на символ и сторону
