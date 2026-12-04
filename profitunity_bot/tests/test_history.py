@@ -101,3 +101,21 @@ def test_describe_csv(tmp_path):
     df.to_csv(p, index_label="ts")
     e = describe_csv(str(p), "1h", "X")
     assert e["rows"] == len(df) and e["gaps"] == 0 and len(e["sha256"]) == 64
+
+
+def test_top_symbols_filters_and_sorts():
+    from profitunity.history import top_symbols
+
+    class Ex:
+        markets = {"A/USDC:USDC": {"swap": True, "linear": True, "active": True, "quote": "USDC"},
+                   "B/USDC:USDC": {"swap": True, "linear": True, "active": True, "quote": "USDC"},
+                   "C/USDC:USDC": {"swap": True, "linear": True, "active": False, "quote": "USDC"},
+                   "D/USDC": {"swap": False, "quote": "USDC"},
+                   "E/USDT:USDT": {"swap": True, "linear": True, "active": True, "quote": "USDT"}}
+
+        def fetch_tickers(self):
+            return {"A/USDC:USDC": {"quoteVolume": 5}, "B/USDC:USDC": {"quoteVolume": 50},
+                    "C/USDC:USDC": {"quoteVolume": 999}, "D/USDC": {"quoteVolume": 999},
+                    "E/USDT:USDT": {"quoteVolume": 999}}
+    assert top_symbols(Ex(), 5, "USDC") == ["B/USDC:USDC", "A/USDC:USDC"]
+    assert top_symbols(Ex(), 1, "USDC") == ["B/USDC:USDC"]

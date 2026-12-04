@@ -147,3 +147,18 @@ def funding_per_bar(fund: pd.DataFrame, index: pd.DatetimeIndex, tf: str, fill: 
         else:
             out[k] = rate[(rate.index > a) & (rate.index <= b)].sum()
     return out
+
+
+def top_symbols(ex, n: int, quote: str = "USDC") -> list[str]:
+    """Топ-N линейных перпов по суточному обороту (quoteVolume), только активные, с заданной валютой котировки."""
+    tickers = ex.fetch_tickers()
+    rows = []
+    for sym, t in tickers.items():
+        m = ex.markets.get(sym) or {}
+        if not (m.get("swap") and m.get("linear", True) and m.get("active", True)) or m.get("quote") != quote:
+            continue
+        vol = t.get("quoteVolume")
+        if vol:
+            rows.append((float(vol), sym))
+    rows.sort(reverse=True)
+    return [s for _, s in rows[:n]]

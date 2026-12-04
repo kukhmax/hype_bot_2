@@ -90,7 +90,7 @@ def test_state_mode_mismatch_refused(tmp_path):
     assert json.load(open(path))["mode"] == "paper"
     from profitunity.livebroker import LiveBroker
     with pytest.raises(RuntimeError, match="отдельный каталог"):
-        LiveBroker(PAPER, _J(), path, ex=None)
+        LiveBroker(PAPER, _J(), path, ex=None, leverage=3)
 
 
 def test_optimize_imports_loader():

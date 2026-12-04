@@ -10,6 +10,11 @@ from datetime import datetime, timezone
 import numpy as np
 
 log = logging.getLogger("paper")
+
+
+class OrderFailed(Exception):
+    """Биржа не исполнила ордер / защитный стоп не выставлен. Позиция НЕ открыта (или аварийно закрыта)."""
+
 FMT = "%Y-%m-%d %H:%M:%S"
 
 
@@ -33,13 +38,17 @@ class Position:
     slip_in_bps: float
     fee_in: float
     ctx: dict = field(default_factory=dict)
+    stop_oid: str | None = None       # id защитного стоп-ордера на бирже (live)
 
 
 class PaperBroker:
     mode = "paper"
 
-    def __init__(self, paper: dict, journal, state_path: str, config_hash: str = ""):
+    def __init__(self, paper: dict, journal, state_path: str, config_hash: str = "", risk=None):
         self.config_hash = config_hash
+        self.risk = risk                      # RiskManager или None
+        self.blocked: dict[str, str] = {}     # символы, закрытые для входов (расхождение с биржей и т.п.)
+        self.alerts: list[str] = []           # сообщения, которые Runner отправит в Telegram
         self.equity0 = float(paper["equity"])
         self.risk_pct = float(paper["risk_pct"])
         self.max_lev = float(paper["max_lev"])
@@ -66,12 +75,16 @@ class PaperBroker:
                                "Используйте отдельный каталог данных для каждого режима.")
         self.equity, self.next_id, self.used = s["equity"], s["next_id"], s.get("used", {})
         self.positions = [Position(**p) for p in s["positions"]]
+        if self.risk is not None:
+            self.risk.load(s.get("risk"))
         log.info("Состояние восстановлено: капитал %.2f, открытых позиций %d", self.equity, len(self.positions))
 
     def save(self) -> None:
         s = {"mode": self.mode, "config_hash": self.config_hash, "equity": self.equity,
              "next_id": self.next_id, "used": self.used,
              "positions": [asdict(p) for p in self.positions]}
+        if self.risk is not None:
+            s["risk"] = self.risk.to_dict()
         tmp = self.state_path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(s, f, ensure_ascii=False, indent=1)
@@ -86,6 +99,26 @@ class PaperBroker:
 
     def total(self) -> int:
         return len(self.positions)
+
+    def account_equity(self) -> float:
+        """Капитал с учётом нереализованного PnL по последним ценам."""
+        return self.equity + sum(p.side * p.units * (self.marks.get(p.symbol, p.entry) - p.entry)
+                                 for p in self.positions)
+
+    def risk_check(self, symbol: str, side: int, notional: float, risk_cash: float) -> tuple[bool, str]:
+        if symbol in self.blocked:
+            return False, f"символ заблокирован: {self.blocked[symbol]}"
+        if self.risk is None:
+            return True, ""
+        return self.risk.check_entry(symbol, side, notional, risk_cash, self.account_equity(), self.positions)
+
+    def risk_tick(self) -> None:
+        if self.risk is not None:
+            self.alerts += self.risk.update_equity(self.account_equity(), datetime.now(timezone.utc))
+
+    def drain_alerts(self) -> list[str]:
+        a, self.alerts = self.alerts, []
+        return a
 
     def size(self, fill: float, stop: float) -> float:
         dist = abs(fill - stop)
@@ -107,16 +140,23 @@ class PaperBroker:
 
     async def trail(self, symbol: str, close: float, fu_new, fd_new) -> bool:
         """Фрактальная лестница: стоп подтягивается к новому противоположному фракталу."""
-        changed = False
+        moved = []
         for p in self.positions_of(symbol):
             if p.side == 1 and fd_new is not None and p.stop < fd_new < close:
-                p.stop, changed = fd_new, True
+                p.stop = fd_new
+                moved.append(p)
             elif p.side == -1 and fu_new is not None and close < fu_new < p.stop:
-                p.stop, changed = fu_new, True
-        if changed:
+                p.stop = fu_new
+                moved.append(p)
+        for p in moved:
+            await self._on_stop_moved(p)
+        if moved:
             self.save()
             self.journal.refresh(self.positions, self.marks, self.equity0)
-        return changed
+        return bool(moved)
+
+    async def _on_stop_moved(self, p: Position) -> None:
+        """Хук: live-брокер переставляет стоп-ордер на бирже."""
 
     async def close(self, p: Position, fill: float, ts, reason: str, slip_bps: float, maker: bool = False) -> dict:
         fee_out = (self.fee_maker if maker else self.fee_taker) * p.units * fill
@@ -142,6 +182,8 @@ class PaperBroker:
             "ao": p.ctx.get("ao"), "zone": p.ctx.get("zone"),
         }
         self.positions.remove(p)
+        if self.risk is not None:
+            self.alerts += self.risk.on_trade_closed(pnl, self.account_equity(), datetime.now(timezone.utc))
         self.save()
         self.journal.record(trade, self.positions, self.marks, self.equity0)
         return trade

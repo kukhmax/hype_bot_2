@@ -8,6 +8,9 @@ services:
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
       - HL_WALLET_ADDRESS=${HL_WALLET_ADDRESS:-}
       - HL_PRIVATE_KEY=${HL_PRIVATE_KEY:-}
+      - HL_TESTNET_WALLET_ADDRESS=${HL_TESTNET_WALLET_ADDRESS:-}
+      - HL_TESTNET_PRIVATE_KEY=${HL_TESTNET_PRIVATE_KEY:-}
+      - HL_CONFIRM_LIVE=${HL_CONFIRM_LIVE:-}
     volumes:
       - ./data:/app/data               # журнал (data/paper|live: trades.xlsx, trades.csv, state.json)
       - ./config.toml:/app/config.toml:ro

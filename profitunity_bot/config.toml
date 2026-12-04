@@ -37,8 +37,29 @@ use_orderbook = true           # оценивать проскальзывани
 book_levels = 50
 
 [execution]                    # paper = виртуальные сделки; live = реальные ордера на Hyperliquid
-mode = "paper"                 # paper | live (live требует HL_WALLET_ADDRESS и HL_PRIVATE_KEY в .env)
-leverage = 3                   # плечо на бирже (применяется в live); 0 = не менять
+mode = "paper"                 # paper | live
+testnet = false                # live на ТЕСТНЕТЕ (ключи HL_TESTNET_*, данные в data/testnet). Для mainnet нужен HL_CONFIRM_LIVE=YES
+leverage = 3                   # плечо на бирже (обязательно для isolated-маржи)
+margin_mode = "isolated"       # isolated | cross (isolated: ликвидация одной монеты не трогает остальные)
+max_slippage_bps = 30          # предел проскальзывания рыночного входа/выхода
+stop_slippage_pct = 3.0        # допуск цены исполнения биржевого стопа (trigger market)
+min_notional = 10              # минимальный ордер Hyperliquid, USDC
+orphan_policy = "alert"        # alert (блокировать символ) | close (закрыть чужую позицию) при расхождении с биржей
+reconcile_s = 60               # период сверки позиций/стопов/капитала с биржей
+
+[risk]                         # общие ограничения для paper и live; kill-switch: создать файл HALT в каталоге данных
+max_account_lev = 3.0          # суммарный номинал / капитал
+max_open_risk_pct = 0.03       # суммарный риск открытых позиций до стопов / капитал
+max_positions = 6
+max_same_dir = 4               # позиций в одну сторону (BTC/ETH/SOL коррелируют)
+daily_loss_pct = 0.03          # убыток за UTC-день -> стоп входов до следующего дня
+max_dd_pct = 0.10              # просадка от пика -> остановка (снять: /resume confirm)
+dd_action = "halt"             # halt | flatten (ещё и закрыть все позиции)
+max_consec_losses = 5          # убыточных подряд -> остановка (0 = выкл.)
+
+[watchdog]
+stale_s = 180                  # нет тиков дольше -> алерт
+bar_grace_s = 90               # закрытие бара опаздывает дольше -> алерт
 
 [output]
 dir = "data"

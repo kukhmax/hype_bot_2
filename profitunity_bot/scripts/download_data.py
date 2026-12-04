@@ -4,6 +4,7 @@
     pip install -r requirements.txt
     python scripts/download_data.py                              # Hyperliquid: BTC/ETH/SOL, 15m/1h/4h
     python scripts/download_data.py --tfs 1h 4h --funding
+    python scripts/download_data.py --top 15 --tfs 4h --out data/history_top15   # топ-15 перпов по обороту
     python scripts/download_data.py --exchange binanceusdm --symbols BTC/USDT:USDT ETH/USDT:USDT \\
         --tfs 1h --bars 40000 --out data/history_binance      # глубокая история как прокси
 
@@ -22,13 +23,15 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from profitunity.history import (TF_MS, check_gaps, describe_csv, fetch_funding_all, fetch_ohlcv_all,  # noqa: E402
-                                 file_sha256, safe_name, write_manifest)
+                                 file_sha256, safe_name, top_symbols, write_manifest)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--exchange", default="hyperliquid")
     ap.add_argument("--symbols", nargs="+", default=["BTC/USDC:USDC", "ETH/USDC:USDC", "SOL/USDC:USDC"])
+    ap.add_argument("--top", type=int, help="вместо --symbols: топ-N перпов биржи по суточному обороту")
+    ap.add_argument("--quote", help="валюта котировки для --top (по умолчанию USDC для hyperliquid, иначе USDT)")
     ap.add_argument("--tfs", nargs="+", default=["15m", "1h", "4h"], choices=list(TF_MS))
     ap.add_argument("--bars", type=int, default=5000, help="сколько баров запрашивать на ТФ (HL отдаёт максимум ~5000)")
     ap.add_argument("--funding", action="store_true", help="дополнительно выгрузить историю funding")
@@ -41,6 +44,9 @@ def main() -> None:
 
     ex = getattr(ccxt, a.exchange)({"enableRateLimit": True})
     ex.load_markets()
+    if a.top:
+        a.symbols = top_symbols(ex, a.top, a.quote or ("USDC" if a.exchange == "hyperliquid" else "USDT"))
+        print(f"Топ-{a.top} по обороту: {', '.join(a.symbols)}\n")
     os.makedirs(a.out, exist_ok=True)
     entries = []
     failed = []
