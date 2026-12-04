@@ -9,6 +9,7 @@
 
 Результат: <out>/<символ>_<ТФ>.csv (ts,open,high,low,close,volume; ts - UTC),
 <out>/<символ>_funding.csv (с --funding) и manifest.json (строки, диапазон, пропуски, sha256).
+Докачка после сбоя (например, 429): добавьте --skip-existing.
 Дальше: python backtest.py --csv data/history/BTC-USDC-USDC_1h.csv --htf 4h
 ВАЖНО: Hyperliquid отдаёт лишь последние ~5000 свечей на ТФ (15m ~ 52 дня, 1h ~ 208 дней, 4h ~ 2.3 года).
 """
@@ -20,8 +21,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from profitunity.history import (TF_MS, check_gaps, fetch_funding_all, fetch_ohlcv_all, file_sha256,  # noqa: E402
-                                 safe_name, write_manifest)
+from profitunity.history import (TF_MS, check_gaps, describe_csv, fetch_funding_all, fetch_ohlcv_all,  # noqa: E402
+                                 file_sha256, safe_name, write_manifest)
 
 
 def main() -> None:
@@ -32,7 +33,8 @@ def main() -> None:
     ap.add_argument("--bars", type=int, default=5000, help="сколько баров запрашивать на ТФ (HL отдаёт максимум ~5000)")
     ap.add_argument("--funding", action="store_true", help="дополнительно выгрузить историю funding")
     ap.add_argument("--out", default="data/history")
-    ap.add_argument("--pause", type=float, default=0.2, help="пауза между запросами, с")
+    ap.add_argument("--pause", type=float, default=0.5, help="пауза между запросами, с")
+    ap.add_argument("--skip-existing", action="store_true", help="не перекачивать уже имеющиеся файлы (докачка после сбоя)")
     a = ap.parse_args()
 
     import ccxt
@@ -46,6 +48,10 @@ def main() -> None:
         for tf in a.tfs:
             name = f"{safe_name(sym)}_{tf}.csv"
             path = os.path.join(a.out, name)
+            if a.skip_existing and os.path.exists(path):
+                entries.append(describe_csv(path, tf, sym))
+                print(f"{name}: уже есть, пропуск")
+                continue
             try:
                 df = fetch_ohlcv_all(ex, sym, tf, a.bars, pause=a.pause)
             except Exception as e:
@@ -65,6 +71,10 @@ def main() -> None:
         if a.funding:
             name = f"{safe_name(sym)}_funding.csv"
             path = os.path.join(a.out, name)
+            if a.skip_existing and os.path.exists(path):
+                entries.append(describe_csv(path, "funding", sym))
+                print(f"{name}: уже есть, пропуск")
+                continue
             try:
                 since = ex.milliseconds() - a.bars * TF_MS["1h"]
                 fd = fetch_funding_all(ex, sym, since, pause=a.pause)

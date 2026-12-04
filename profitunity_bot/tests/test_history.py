@@ -71,3 +71,33 @@ def test_funding_pagination():
 
 def test_safe_name():
     assert safe_name("BTC/USDC:USDC") == "BTC-USDC-USDC"
+
+
+def test_retry_on_rate_limit():
+    from profitunity.history import with_retry
+    calls, waits = [0], []
+
+    def flaky():
+        calls[0] += 1
+        if calls[0] < 3:
+            raise RuntimeError("hyperliquid POST https://api.hyperliquid.xyz/info 429 Too Many Requests")
+        return "ok"
+
+    assert with_retry(flaky, sleep=waits.append) == "ok"
+    assert calls[0] == 3 and waits == [2.0, 4.0]
+
+
+def test_retry_does_not_hide_real_errors():
+    import pytest
+    from profitunity.history import with_retry
+    with pytest.raises(ValueError):
+        with_retry(lambda: (_ for _ in ()).throw(ValueError("bad symbol")), sleep=lambda s: None)
+
+
+def test_describe_csv(tmp_path):
+    from profitunity.history import describe_csv
+    df = fetch_ohlcv_all(FakeEx(), "X", "1h", 50)
+    p = tmp_path / "a.csv"
+    df.to_csv(p, index_label="ts")
+    e = describe_csv(str(p), "1h", "X")
+    assert e["rows"] == len(df) and e["gaps"] == 0 and len(e["sha256"]) == 64

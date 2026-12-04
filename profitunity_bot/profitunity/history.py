@@ -18,6 +18,20 @@ TF_MS = {"1m": 60_000, "5m": 300_000, "15m": 900_000, "30m": 1_800_000, "1h": 3_
          "2h": 7_200_000, "4h": 14_400_000, "8h": 28_800_000, "12h": 43_200_000, "1d": 86_400_000}
 
 
+def with_retry(fn, tries: int = 8, base: float = 2.0, sleep=time.sleep):
+    """Повтор при лимитах биржи (HTTP 429 / rate limit / временные сетевые ошибки), пауза растёт вдвое."""
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:
+            msg = str(e).lower()
+            transient = any(x in msg for x in ("429", "too many", "rate limit", "timed out", "timeout",
+                                               "temporarily", "503", "502", "connection"))
+            if not transient or k == tries - 1:
+                raise
+            sleep(min(120.0, base * 2 ** k))
+
+
 def safe_name(symbol: str) -> str:
     return symbol.replace("/", "-").replace(":", "-")
 
@@ -31,7 +45,7 @@ def fetch_ohlcv_all(ex, symbol: str, tf: str, max_bars: int, now_ms: int | None 
     rows: list = []
     last_first = None
     while since < now_ms:
-        chunk = ex.fetch_ohlcv(symbol, tf, since=since, limit=page)
+        chunk = with_retry(lambda: ex.fetch_ohlcv(symbol, tf, since=since, limit=page))
         if not chunk:
             break
         if last_first is not None and chunk[0][0] <= last_first:      # нет прогресса
@@ -59,7 +73,7 @@ def fetch_funding_all(ex, symbol: str, since_ms: int, now_ms: int | None = None,
     rows: list = []
     since = since_ms
     while since < now_ms:
-        chunk = ex.fetch_funding_rate_history(symbol, since=since, limit=page)
+        chunk = with_retry(lambda: ex.fetch_funding_rate_history(symbol, since=since, limit=page))
         if not chunk:
             break
         new = [r for r in chunk if not rows or r["timestamp"] > rows[-1]["timestamp"]]
@@ -98,3 +112,15 @@ def write_manifest(out_dir: str, entries: list[dict], exchange: str) -> str:
         json.dump({"created_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
                    "exchange": exchange, "files": entries}, f, ensure_ascii=False, indent=1)
     return path
+
+
+def describe_csv(path: str, tf: str, symbol: str) -> dict:
+    """Запись манифеста для уже скачанного файла."""
+    df = pd.read_csv(path, parse_dates=["ts"]).set_index("ts")
+    e = {"file": os.path.basename(path), "symbol": symbol, "tf": tf, "rows": len(df),
+         "from": str(df.index[0]) if len(df) else None, "to": str(df.index[-1]) if len(df) else None,
+         "sha256": file_sha256(path)}
+    if tf in TF_MS:
+        g = check_gaps(df, tf)
+        e.update(gaps=len(g), gap_examples=g[:5])
+    return e
