@@ -124,3 +124,26 @@ def describe_csv(path: str, tf: str, symbol: str) -> dict:
         g = check_gaps(df, tf)
         e.update(gaps=len(g), gap_examples=g[:5])
     return e
+
+
+def funding_per_bar(fund: pd.DataFrame, index: pd.DatetimeIndex, tf: str, fill: float | None = None):
+    """Сумма ставок funding за каждый бар (open, open+ТФ]. Вне покрытия данных - fill (по умолчанию средняя ставка за час * часов в баре)."""
+    import numpy as np
+
+    step = pd.Timedelta(milliseconds=TF_MS[tf])
+    out = np.zeros(len(index))
+    if fund is None or fund.empty:
+        return out
+    rate = fund.rate.copy()
+    rate.index = rate.index.round("h")                     # HL отдаёт ts с мс-шумом
+    rate = rate[~rate.index.duplicated()]
+    cs = rate.cumsum()
+    lo, hi = rate.index[0], rate.index[-1]
+    mean_h = float(rate.mean()) if fill is None else fill / (step / pd.Timedelta(hours=1))
+    for k, t in enumerate(index):
+        a, b = t, t + step
+        if b <= lo or a >= hi:
+            out[k] = mean_h * (step / pd.Timedelta(hours=1))
+        else:
+            out[k] = rate[(rate.index > a) & (rate.index <= b)].sum()
+    return out

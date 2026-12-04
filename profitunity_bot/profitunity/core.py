@@ -128,7 +128,9 @@ def masks(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None):
 
 
 # ----------------------------------------------------------------- бэктест
-def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: float = 10_000.0):
+def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: float = 10_000.0,
+             funding: np.ndarray | None = None):
+    """funding[i] - суммарная ставка funding за бар i (лонги платят при >0, шорты получают)."""
     o, h, l, c = (d[x].to_numpy() for x in ("open", "high", "low", "close"))
     teeth, lips = d.teeth.to_numpy(), d.lips.to_numpy()
     fu, fd = d.fu.to_numpy(), d.fd.to_numpy()
@@ -149,7 +151,7 @@ def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: 
         s = p["side"]
         if slip:
             px = px * (1 - cfg.slip) if s == 1 else px * (1 + cfg.slip)
-        pnl = s * p["units"] * (px - p["entry"]) - cfg.fee * p["units"] * (px + p["entry"])
+        pnl = s * p["units"] * (px - p["entry"]) - cfg.fee * p["units"] * (px + p["entry"]) - p["fund"]
         eq += pnl
         trades.append({"side": s, "i_in": p["i"], "i_out": i, "entry": p["entry"],
                        "exit": px, "pnl": pnl, "R": pnl / p["risk_cash"], "why": why})
@@ -195,7 +197,7 @@ def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: 
                     units = min(eq * cfg.risk_pct / dist, eq * cfg.max_lev / fill)
                     p = {"side": 1, "entry": fill, "units": units, "stop": stop, "i": i,
                          "tp": fill + cfg.tp_r * dist if cfg.tp_r > 0 else None,
-                         "risk_cash": units * dist}
+                         "risk_cash": units * dist, "fund": 0.0}
                     pos.append(p)
                     if l[i] <= stop:
                         close(p, stop, i, "stop")
@@ -216,7 +218,7 @@ def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: 
                     units = min(eq * cfg.risk_pct / dist, eq * cfg.max_lev / fill)
                     p = {"side": -1, "entry": fill, "units": units, "stop": stop, "i": i,
                          "tp": fill - cfg.tp_r * dist if cfg.tp_r > 0 else None,
-                         "risk_cash": units * dist}
+                         "risk_cash": units * dist, "fund": 0.0}
                     pos.append(p)
                     if h[i] >= stop:
                         close(p, stop, i, "stop")
@@ -242,7 +244,10 @@ def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: 
             exit_long = any(p["side"] == 1 for p in pos) and c[i] < exit_arr[i]
             exit_short = any(p["side"] == -1 for p in pos) and c[i] > exit_arr[i]
 
-        curve[i] = eq + sum(p["side"] * p["units"] * (c[i] - p["entry"]) for p in pos)
+        if funding is not None and funding[i]:
+            for p in pos:                              # позиция пережила бар - платит/получает funding
+                p["fund"] += p["side"] * p["units"] * c[i] * funding[i]
+        curve[i] = eq + sum(p["side"] * p["units"] * (c[i] - p["entry"]) - p["fund"] for p in pos)
 
     for p in pos[:]:
         close(p, c[-1], n - 1, "end")

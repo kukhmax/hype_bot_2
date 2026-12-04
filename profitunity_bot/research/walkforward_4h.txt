@@ -1,0 +1,18 @@
+комбинаций: 48, активы: ['BTC', 'ETH', 'SOL']
+{'test': 2022, 'train_n': 451, 'train_t': np.float64(3.43), 'train_avgR': np.float64(0.21), 'выбран': 'hungry_/teeth/mk0.5/tp3/5ATR', 'test_n': 216, 'test_avgR': np.float64(0.116), 'test_PF': np.float64(1.34), 'hungry_or_asleep_avgR': np.float64(0.302), 'hungry_avgR': np.float64(0.178)}
+{'test': 2023, 'train_n': 634, 'train_t': np.float64(3.87), 'train_avgR': np.float64(0.191), 'выбран': 'hungry_/teeth/mk0.5/tp3/5ATR', 'test_n': 227, 'test_avgR': np.float64(-0.018), 'test_PF': np.float64(0.96), 'hungry_or_asleep_avgR': np.float64(-0.074), 'hungry_avgR': np.float64(-0.066)}
+{'test': 2024, 'train_n': 674, 'train_t': np.float64(2.51), 'train_avgR': np.float64(0.118), 'выбран': 'hungry_/teeth/mk0.5/tp3/5ATR', 'test_n': 215, 'test_avgR': np.float64(0.031), 'test_PF': np.float64(1.08), 'hungry_or_asleep_avgR': np.float64(-0.016), 'hungry_avgR': np.float64(-0.12)}
+{'test': 2025, 'train_n': 583, 'train_t': np.float64(1.82), 'train_avgR': np.float64(0.144), 'выбран': 'hungry_/teeth/mk0.3/tp0/5ATR', 'test_n': 170, 'test_avgR': np.float64(-0.044), 'test_PF': np.float64(0.9), 'hungry_or_asleep_avgR': np.float64(-0.08), 'hungry_avgR': np.float64(-0.257)}
+{'test': 2026, 'train_n': 647, 'train_t': np.float64(0.55), 'train_avgR': np.float64(0.024), 'выбран': 'hungry_/lips/mk0.5/tp3/5ATR', 'test_n': 212, 'test_avgR': np.float64(0.126), 'test_PF': np.float64(1.39), 'hungry_or_asleep_avgR': np.float64(0.393), 'hungry_avgR': np.float64(0.716)}
+
+  test  train_n  train_t  train_avgR                       выбран  test_n  test_avgR  test_PF  hungry_or_asleep_avgR  hungry_avgR
+ 2022      451     3.43       0.210 hungry_/teeth/mk0.5/tp3/5ATR     216      0.116     1.34                  0.302        0.178
+ 2023      634     3.87       0.191 hungry_/teeth/mk0.5/tp3/5ATR     227     -0.018     0.96                 -0.074       -0.066
+ 2024      674     2.51       0.118 hungry_/teeth/mk0.5/tp3/5ATR     215      0.031     1.08                 -0.016       -0.120
+ 2025      583     1.82       0.144 hungry_/teeth/mk0.3/tp0/5ATR     170     -0.044     0.90                 -0.080       -0.257
+ 2026      647     0.55       0.024  hungry_/lips/mk0.5/tp3/5ATR     212      0.126     1.39                  0.393        0.716
+
+=== OOS по всем test-окнам (пул) ===
+walk-forward (выбор по train)                           сделок 1040 | PF 1.12 | avgR +0.045 | ДИ95 [-0.03; +0.12] | t 1.24
+фикс: hungry_or_asleep/teeth/0.5/tp0/3ATR               сделок  761 | PF 1.22 | avgR +0.099 | ДИ95 [-0.02; +0.23] | t 1.58
+фикс: hungry/teeth/0.5/tp0/3ATR                         сделок  380 | PF 1.16 | avgR +0.077 | ДИ95 [-0.08; +0.25] | t 0.90

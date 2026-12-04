@@ -96,3 +96,29 @@ def test_state_mode_mismatch_refused(tmp_path):
 def test_optimize_imports_loader():
     import optimize
     assert hasattr(optimize, "load_ohlcv") and not hasattr(optimize, "load_binance")
+
+
+# ---- funding в бэктесте
+def test_funding_reduces_long_pnl_and_pays_short():
+    d = prepare(make_synthetic(6000, seed=5))
+    cfg = Cfg(teeth_filter=True, max_pos=1, slip=0.0)
+    base, _ = backtest(d, cfg)
+    f = np.full(len(d), 1e-4)                               # лонги платят 0.01% за бар
+    with_f, _ = backtest(d, cfg, funding=f)
+    # до первой сделки капитал одинаков -> сравниваем по сделкам, открытым на исходном капитале
+    for side in (1, -1):
+        b = base[base.side == side].iloc[0]
+        w = with_f[(with_f.side == side) & (with_f.i_in == b.i_in)].iloc[0]
+        assert b.entry == w.entry
+        if side == 1:
+            assert w.pnl < b.pnl                            # лонг платит
+        else:
+            assert w.pnl > b.pnl                            # шорт получает
+
+
+def test_zero_funding_is_identity():
+    d = prepare(make_synthetic(4000, seed=6))
+    cfg = Cfg(teeth_filter=True, max_pos=3)
+    a, _ = backtest(d, cfg)
+    b, _ = backtest(d, cfg, funding=np.zeros(len(d)))
+    pd.testing.assert_frame_equal(a, b)
