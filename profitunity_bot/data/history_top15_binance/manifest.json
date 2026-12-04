@@ -1,0 +1,171 @@
+{
+ "created_utc": "2026-12-04 19:14:19",
+ "exchange": "binanceusdm",
+ "files": [
+  {
+   "file": "BTC-USDT-USDT_4h.csv",
+   "symbol": "BTC/USDT:USDT",
+   "tf": "4h",
+   "rows": 15864,
+   "from": "2019-09-08 16:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "b5b60705a7e774a3568c40ce931cab9237a81685f0db108556d4a5483ab5c2ce"
+  },
+  {
+   "file": "ETH-USDT-USDT_4h.csv",
+   "symbol": "ETH/USDT:USDT",
+   "tf": "4h",
+   "rows": 15387,
+   "from": "2019-11-27 04:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "9d93059e6d3eff85ccd8a072adb35657caaea17061c0c55ff2451f32fe790ba8"
+  },
+  {
+   "file": "SOXL-USDT-USDT_4h.csv",
+   "symbol": "SOXL/USDT:USDT",
+   "tf": "4h",
+   "rows": 1219,
+   "from": "2026-05-15 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "88c744ae043e9ae8ff24730f94336c2c5d9c9659d2260585d34c09ac7671ca7a"
+  },
+  {
+   "file": "ZEC-USDT-USDT_4h.csv",
+   "symbol": "ZEC/USDT:USDT",
+   "tf": "4h",
+   "rows": 14966,
+   "from": "2020-02-05 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "7b88560bf39099c5836aa2b4dfa80a8a97186eb044afe1d8346d566ed695cb5e"
+  },
+  {
+   "file": "XAU-USDT-USDT_4h.csv",
+   "symbol": "XAU/USDT:USDT",
+   "tf": "4h",
+   "rows": 2150,
+   "from": "2025-12-11 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "5ab9d2d230a143bd343502bdebf3bb5896c96ccf0546da68777e3343563ce27b"
+  },
+  {
+   "file": "SOL-USDT-USDT_4h.csv",
+   "symbol": "SOL/USDT:USDT",
+   "tf": "4h",
+   "rows": 13635,
+   "from": "2020-09-14 04:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "24d980e5016dde250d7fb2a4798b1e7d3c7356f0a58c23e27b77d6b6eaab02e5"
+  },
+  {
+   "file": "SNDK-USDT-USDT_4h.csv",
+   "symbol": "SNDK/USDT:USDT",
+   "tf": "4h",
+   "rows": 1447,
+   "from": "2026-04-07 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "82494cc9a48f22054d73fc311499e2c1c29299f52dfff0357907633bfc43209a"
+  },
+  {
+   "file": "SKHYNIX-USDT-USDT_4h.csv",
+   "symbol": "SKHYNIX/USDT:USDT",
+   "tf": "4h",
+   "rows": 1114,
+   "from": "2026-06-02 00:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "772440e3b97e2a0530b8a60c6ffe106e62f1f8c4f9d71e86665d8be4227e5b2e"
+  },
+  {
+   "file": "EVAA-USDT-USDT_4h.csv",
+   "symbol": "EVAA/USDT:USDT",
+   "tf": "4h",
+   "rows": 2564,
+   "from": "2025-10-03 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "e54458b423c9401591d24d311eecadc75c13311038a50cfd2daf470bd60e7fe4"
+  },
+  {
+   "file": "ANT-USDT-USDT_4h.csv",
+   "symbol": "ANT/USDT:USDT",
+   "tf": "4h",
+   "rows": 104,
+   "from": "2026-11-17 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "e0e0526464d46838a9f33ac408281165dcbf5860e4cf067d8b124b0ef73ef6ec"
+  },
+  {
+   "file": "NVDA-USDT-USDT_4h.csv",
+   "symbol": "NVDA/USDT:USDT",
+   "tf": "4h",
+   "rows": 1519,
+   "from": "2026-03-26 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "296785bba85cb0e96e4988e9c97f1141a159eeeb19db1b1e7d4cc33151197d90"
+  },
+  {
+   "file": "XAG-USDT-USDT_4h.csv",
+   "symbol": "XAG/USDT:USDT",
+   "tf": "4h",
+   "rows": 1988,
+   "from": "2026-01-07 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "c8a44382ea0afcb6ef1862c496e321e52f4d5c9988605d1462fb5058147a5ca7"
+  },
+  {
+   "file": "KORU-USDT-USDT_4h.csv",
+   "symbol": "KORU/USDT:USDT",
+   "tf": "4h",
+   "rows": 991,
+   "from": "2026-06-22 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "0cfb63cba105c86847f5db6020f3b66b15db97274f4aeb7cedc0583f65ee3728"
+  },
+  {
+   "file": "SOXS-USDT-USDT_4h.csv",
+   "symbol": "SOXS/USDT:USDT",
+   "tf": "4h",
+   "rows": 848,
+   "from": "2026-07-16 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "450796cc57e8d93200ad66dcf8f1251507e529cfedb9763a19edf3f8328e618e"
+  },
+  {
+   "file": "XRP-USDT-USDT_4h.csv",
+   "symbol": "XRP/USDT:USDT",
+   "tf": "4h",
+   "rows": 15146,
+   "from": "2020-01-06 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "e1939ddf2d9ca89a3766422c4ffd7c072cb382b510a1ad213dc6aa8ea59745ef"
+  }
+ ]
+}

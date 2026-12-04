@@ -1,0 +1,171 @@
+{
+ "created_utc": "2026-12-04 19:12:00",
+ "exchange": "hyperliquid",
+ "files": [
+  {
+   "file": "BTC-USDC-USDC_4h.csv",
+   "symbol": "BTC/USDC:USDC",
+   "tf": "4h",
+   "rows": 4999,
+   "from": "2024-08-23 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "7e35e40bcffad32d6c630d577b23bdd349946021f619e4988a5c60d275d6e347"
+  },
+  {
+   "file": "ETH-USDC-USDC_4h.csv",
+   "symbol": "ETH/USDC:USDC",
+   "tf": "4h",
+   "rows": 4999,
+   "from": "2024-08-23 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "c1dfec770a754c1f348fd60661c70704de4293b87b7b76438fdcf991740cd51f"
+  },
+  {
+   "file": "ZEC-USDC-USDC_4h.csv",
+   "symbol": "ZEC/USDC:USDC",
+   "tf": "4h",
+   "rows": 3568,
+   "from": "2025-04-19 00:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "910e09e968087ba8edec613914e547c4c4f75fc9454915a2f0e77b7c7cfba304"
+  },
+  {
+   "file": "XYZ-ANT-USDC-USDC_4h.csv",
+   "symbol": "XYZ-ANT/USDC:USDC",
+   "tf": "4h",
+   "rows": 235,
+   "from": "2026-10-26 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "97b7935c00d882154e4e33ac46c9c44310acc66296de1232b137ddcaf1079bf0"
+  },
+  {
+   "file": "HYPE-USDC-USDC_4h.csv",
+   "symbol": "HYPE/USDC:USDC",
+   "tf": "4h",
+   "rows": 4376,
+   "from": "2024-12-05 08:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "d5c651b92382a2484bffe508324e38433419ec031f79582de7b762eb4e2d7512"
+  },
+  {
+   "file": "XYZ-XYZ100-USDC-USDC_4h.csv",
+   "symbol": "XYZ-XYZ100/USDC:USDC",
+   "tf": "4h",
+   "rows": 2503,
+   "from": "2025-10-13 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "c8f384b757ffcaad7b1b6e4c70b5f01bbebaa9afc45c0dc9fdbb94f459269184"
+  },
+  {
+   "file": "XYZ-SP500-USDC-USDC_4h.csv",
+   "symbol": "XYZ-SP500/USDC:USDC",
+   "tf": "4h",
+   "rows": 1567,
+   "from": "2026-03-18 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "b37090a01719cc0c357f84a47723a846eb6a0e1a9a33a0c7704429be0acc1ce1"
+  },
+  {
+   "file": "XYZ-SKHX-USDC-USDC_4h.csv",
+   "symbol": "XYZ-SKHX/USDC:USDC",
+   "tf": "4h",
+   "rows": 1727,
+   "from": "2026-02-19 20:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "7e766d9aa657a094d6d3de9c642f7fb0fe44e1c45367774567055c6f5df91d73"
+  },
+  {
+   "file": "XYZ-NVDA-USDC-USDC_4h.csv",
+   "symbol": "XYZ-NVDA/USDC:USDC",
+   "tf": "4h",
+   "rows": 2321,
+   "from": "2025-11-12 20:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "884e7611ffc1c001bd156409f582a6bf075e06f09fbaa94e37222c1d5c333946"
+  },
+  {
+   "file": "SOL-USDC-USDC_4h.csv",
+   "symbol": "SOL/USDC:USDC",
+   "tf": "4h",
+   "rows": 4999,
+   "from": "2024-08-23 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "e90e025834ce3e835ac75278b33b2b77baacf4640968ef83140a8294b8a884d3"
+  },
+  {
+   "file": "XYZ-SOXL-USDC-USDC_4h.csv",
+   "symbol": "XYZ-SOXL/USDC:USDC",
+   "tf": "4h",
+   "rows": 720,
+   "from": "2026-08-06 16:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "7e59b54c3b2055caa5cdc6421c9c6494b7f452696452959ccbae6445398a694c"
+  },
+  {
+   "file": "XYZ-SNDK-USDC-USDC_4h.csv",
+   "symbol": "XYZ-SNDK/USDC:USDC",
+   "tf": "4h",
+   "rows": 1957,
+   "from": "2026-01-12 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "6a57b68c1ebd2b1123e37c4c07c5dec90cbaf3debbc984e67e4e11db37406a6e"
+  },
+  {
+   "file": "XYZ-SILVER-USDC-USDC_4h.csv",
+   "symbol": "XYZ-SILVER/USDC:USDC",
+   "tf": "4h",
+   "rows": 2062,
+   "from": "2025-12-26 00:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "55bb11e417144501e33c6d7ef191a4245ddc10df9a1299b87fb469a9d3ebcb8d"
+  },
+  {
+   "file": "XYZ-MU-USDC-USDC_4h.csv",
+   "symbol": "XYZ-MU/USDC:USDC",
+   "tf": "4h",
+   "rows": 2100,
+   "from": "2025-12-19 16:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "47ee50c9454eff91338164f6b2e28f6fe9e90877b3e688c6951dca5791efaf0a"
+  },
+  {
+   "file": "XYZ-GOLD-USDC-USDC_4h.csv",
+   "symbol": "XYZ-GOLD/USDC:USDC",
+   "tf": "4h",
+   "rows": 2083,
+   "from": "2025-12-22 12:00:00",
+   "to": "2026-12-04 12:00:00",
+   "gaps": 0,
+   "gap_examples": [],
+   "sha256": "146d1c61fd7abc2292d506029fb2730b5022688c5d47f18b1bc361dab8499d98"
+  }
+ ]
+}
