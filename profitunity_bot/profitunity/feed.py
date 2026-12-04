@@ -32,6 +32,9 @@ def walk_book(levels, qty: float):
     return cost / qty
 
 
+MIN_BARS = 60          # меньше - индикаторы (Челюсть 13+8, HTF) не посчитать
+
+
 class SlippageModel:
     """Ожидаемая цена исполнения: проход по стакану (если доступен) + latency, иначе фикс. bps.
     Результат всегда не лучше цены триггера (стоп-уровня)."""
@@ -118,7 +121,7 @@ class LiveFeed:
             for attempt in range(8):
                 try:
                     raw = await self.history(runner.symbol, bars)
-                    if runner.last_bar_ts is None or raw.index[-1] > runner.last_bar_ts:
+                    if len(raw) >= MIN_BARS and (runner.last_bar_ts is None or raw.index[-1] > runner.last_bar_ts):
                         await runner.on_bar_close(raw)
                         break
                 except Exception as e:
@@ -126,8 +129,20 @@ class LiveFeed:
                 await asyncio.sleep(2 + 2 * attempt)
 
     async def run(self, runners: dict, bars: int, settle_s: float = 3.0):
-        for r in runners.values():
-            await r.on_bar_close(await self.history(r.symbol, bars))
+        for sym, r in list(runners.items()):
+            try:
+                raw = await self.history(r.symbol, bars)
+            except Exception as e:
+                raw = None
+                log.error("%s: не удалось получить историю (%s)", sym, e)
+            if raw is None or len(raw) < MIN_BARS:
+                log.error("%s: истории недостаточно (%d баров, нужно >= %d) - монета ОТКЛЮЧЕНА "
+                          "(на тестнете у части монет нет свечей)", sym, 0 if raw is None else len(raw), MIN_BARS)
+                runners.pop(sym)
+                continue
+            await r.on_bar_close(raw)
+        if not runners:
+            raise RuntimeError("ни у одной монеты нет достаточной истории")
         log.info("Прогрев завершён, слежу за рынком: %s", ", ".join(runners))
         tasks = []
         for r in runners.values():

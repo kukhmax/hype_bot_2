@@ -284,3 +284,29 @@ def test_symbol_whitelist():
     for bad in ("XYZ-NVDA/USDC:USDC", "xyz:GOLD/USDC:USDC", "DOGE/USDC:USDC"):
         with pytest.raises(RuntimeError):
             bot.check_symbols([bad], ["BTC", "ZEC"])
+
+
+def test_feed_drops_symbol_without_history():
+    import asyncio
+    import pandas as pd
+    from profitunity.feed import LiveFeed as Feed
+    f = Feed.__new__(Feed)
+    good = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0},
+                        index=pd.date_range("2024", periods=100, freq="4h"))
+
+    async def hist(sym, bars):
+        return good if sym == "A" else good.iloc[:0]
+    f.history = hist
+    seen = []
+
+    class R:
+        def __init__(s, sym): s.symbol = sym
+        async def on_bar_close(s, raw): seen.append(s.symbol)
+    runners = {"A": R("A"), "B": R("B")}
+
+    async def go():
+        t = asyncio.ensure_future(f.run(runners, 100))
+        await asyncio.sleep(0.2)
+        t.cancel()
+    asyncio.run(go())
+    assert seen == ["A"] and list(runners) == ["A"]
