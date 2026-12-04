@@ -31,6 +31,15 @@ python bot.py --config config.toml --sim            # реплей синтет�
 ```
 Пример журнала: `examples/sim_trades_example.xlsx` (синтетические данные).
 
+## Выгрузка истории (этап 2)
+```bash
+pip install -r requirements.txt
+python scripts/download_data.py --funding            # BTC/ETH/SOL, 15m/1h/4h -> data/history/
+```
+Создаёт `<символ>_<ТФ>.csv`, `<символ>_funding.csv` и `manifest.json` (диапазоны, пропуски, sha256).
+Hyperliquid отдаёт только последние ~5000 свечей на ТФ (15m ~ 52 дня, 1h ~ 208 дней, 4h ~ 2.3 года).
+Для более глубокой истории - прокси-биржа: `--exchange binanceusdm --symbols BTC/USDT:USDT --tfs 1h --bars 40000 --out data/history_binance`.
+
 ## Бэктест и подбор параметров
 ```bash
 docker compose run --rm bot python backtest.py --symbol BTC/USDC:USDC --tf 1h --bars 20000
