@@ -1,0 +1,49 @@
+# Paper/live-бот Profitunity на Hyperliquid. В paper-режиме боевых ордеров НЕТ.
+# live-режим (реальные ордера) включается в [execution] и требует ключей в .env.
+
+[exchange]
+id = "hyperliquid"
+ws = true                      # WebSocket (watch_trades); при сбоях сам перейдёт на REST-поллинг
+
+[market]
+symbols = ["BTC/USDC:USDC", "ETH/USDC:USDC", "SOL/USDC:USDC"]  # USDC-перпы Hyperliquid
+timeframe = "1m"               # m / h / d; для epoch-выровненных свечей (не "1w")
+htf = "15min"                  # старший ТФ для фильтра (pandas resample), "" = выкл.
+history_bars = 1000            # свечей для прогрева (макс. 1000)
+
+# Параметры - стартовые. Подберите своими через optimize.py (walk-forward).
+[strategy]
+teeth_filter = true            # фрактал выше/ниже Зубов в момент пробоя
+regime = "hungry_or_asleep"    # any | hungry | hungry_or_asleep
+mouth_k = 0.5                  # ширина пасти > k * ATR => "голоден"
+max_risk_atr = 3.0             # пропуск, если стоп дальше N*ATR (0 = выкл.)
+use_ao = true
+use_zone = "not_against"       # none | not_against | with (зоны AO+AC)
+use_htf = true
+max_pos = 3                    # каскад: максимум позиций на символ и сторону
+exit_line = "teeth"            # none | teeth | lips
+tp_r = 3.0                     # тейк в R (0 = только стоп/трейлинг)
+
+[paper]
+equity = 10000
+risk_pct = 0.01                # риск на сделку от капитала
+max_lev = 3.0
+max_total_positions = 6
+fee_taker = 0.0005             # стоп-маркет входы, стопы, выходы по линии
+fee_maker = 0.0002             # тейк (лимитка)
+slip_bps = 3.0                 # проскальзывание, если стакан недоступен
+latency_bps = 1.0              # добавка к оценке по стакану (задержка исполнения)
+use_orderbook = true           # оценивать проскальзывание проходом по стакану под объём сделки
+book_levels = 50
+
+[execution]                    # paper = виртуальные сделки; live = реальные ордера на Hyperliquid
+mode = "paper"                 # paper | live (live требует HL_WALLET_ADDRESS и HL_PRIVATE_KEY в .env)
+leverage = 3                   # плечо на бирже (применяется в live); 0 = не менять
+
+[output]
+dir = "data"
+excel = "trades.xlsx"
+heartbeat_min = 30
+
+[telegram]                     # токен и chat id - в .env (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)
+notify_setups = false          # присылать готовые сетапы (Buy/Sell Stop) до входа

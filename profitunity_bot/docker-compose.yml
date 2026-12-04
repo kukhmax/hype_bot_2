@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    container_name: profitunity-paper
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - HL_WALLET_ADDRESS=${HL_WALLET_ADDRESS:-}
+      - HL_PRIVATE_KEY=${HL_PRIVATE_KEY:-}
+    volumes:
+      - ./data:/app/data               # журнал (trades.xlsx, trades.csv) и state.json
+      - ./config.toml:/app/config.toml:ro

@@ -1,0 +1,19 @@
+{
+ "equity": 10812.186160911828,
+ "next_id": 33,
+ "used": {
+  "SOL/USDT|1": 71.71,
+  "ETH/USDT|1": 1659.59,
+  "BTC/USDT|1": 59230.49,
+  "ETH/USDT|-1": 1657.72,
+  "SOL/USDT|-1": 71.69,
+  "BTC/USDT|-1": 59185.0,
+  "ETH/USDC:USDC|-1": 1561.0,
+  "BTC/USDC:USDC|-1": 51262.0,
+  "SOL/USDC:USDC|-1": 64.511,
+  "BTC/USDC:USDC|1": 51424.0,
+  "ETH/USDC:USDC|1": 1564.6,
+  "SOL/USDC:USDC|1": 64.693
+ },
+ "positions": []
+}
