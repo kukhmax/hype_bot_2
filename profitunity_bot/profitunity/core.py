@@ -79,6 +79,7 @@ class Cfg:
     use_zone: str = "none"          # none | not_against | with  (зоны AO+AC)
     use_htf: bool = False           # Аллигатор старшего ТФ не против
     max_pos: int = 1                # >1 = каскадные добавления
+    cascade_hungry_only: bool = True  # добавлять позиции только когда Аллигатор голоден (блюпринт, стр. 8)
     exit_line: str = "none"         # none | teeth | lips - выход по закрытию за линией
     tp_r: float = 0.0               # 0 = без тейка; иначе тейк = tp_r * риск
     risk_pct: float = 0.01          # риск на позицию от капитала
@@ -132,7 +133,7 @@ def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: 
     teeth, lips = d.teeth.to_numpy(), d.lips.to_numpy()
     fu, fd = d.fu.to_numpy(), d.fd.to_numpy()
     n = len(d)
-    ok_up, ok_dn, atr_prev, _ = masks(d, cfg, htf)
+    ok_up, ok_dn, atr_prev, ex = masks(d, cfg, htf)
     exit_arr = {"teeth": teeth, "lips": lips}.get(cfg.exit_line)
 
     eq = equity0
@@ -184,7 +185,8 @@ def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: 
         shorts = len(pos) - longs
         if up_lvl is not None and h[i] >= up_lvl:
             valid = (not cfg.teeth_filter) or (up_lvl > teeth[i])
-            if valid and ok_up[i] and shorts == 0 and longs < cfg.max_pos:
+            add_ok = longs == 0 or not cfg.cascade_hungry_only or ex["hungry_up"][i]
+            if valid and ok_up[i] and shorts == 0 and longs < cfg.max_pos and add_ok:
                 fill = max(up_lvl, o[i]) * (1 + cfg.slip)
                 stop = last_fd if not np.isnan(last_fd) else teeth[i]
                 dist = fill - stop
@@ -204,7 +206,8 @@ def backtest(d: pd.DataFrame, cfg: Cfg, htf: np.ndarray | None = None, equity0: 
         shorts = len(pos) - longs
         if dn_lvl is not None and l[i] <= dn_lvl:
             valid = (not cfg.teeth_filter) or (dn_lvl < teeth[i])
-            if valid and ok_dn[i] and longs == 0 and shorts < cfg.max_pos:
+            add_ok = shorts == 0 or not cfg.cascade_hungry_only or ex["hungry_dn"][i]
+            if valid and ok_dn[i] and longs == 0 and shorts < cfg.max_pos and add_ok:
                 fill = min(dn_lvl, o[i]) * (1 - cfg.slip)
                 stop = last_fu if not np.isnan(last_fu) else teeth[i]
                 dist = stop - fill

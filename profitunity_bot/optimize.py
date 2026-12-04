@@ -87,7 +87,7 @@ def main() -> None:
     ap.add_argument("--out", default="optimize_results.csv")
     a = ap.parse_args()
 
-    raw = make_synthetic() if a.synthetic else load_csv(a.csv) if a.csv else load_binance(a.symbol, a.tf, a.bars, a.exchange)
+    raw = make_synthetic() if a.synthetic else load_csv(a.csv) if a.csv else load_ohlcv(a.symbol, a.tf, a.bars, a.exchange)
     d = prepare(raw)
     htf = htf_direction(d, a.htf).to_numpy() if a.htf else None
     grid = QUICK if a.quick else GRID

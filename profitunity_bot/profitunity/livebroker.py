@@ -25,8 +25,9 @@ log = logging.getLogger("live")
 class LiveBroker(PaperBroker):
     mode = "live"
 
-    def __init__(self, paper: dict, journal, state_path: str, ex, leverage: float | None = None):
-        super().__init__(paper, journal, state_path)
+    def __init__(self, paper: dict, journal, state_path: str, ex, leverage: float | None = None,
+                 config_hash: str = ""):
+        super().__init__(paper, journal, state_path, config_hash)
         self.ex = ex
         self.leverage = float(leverage) if leverage else None
         self._ready: set[str] = set()

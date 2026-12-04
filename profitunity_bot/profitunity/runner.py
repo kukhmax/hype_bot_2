@@ -116,6 +116,10 @@ class Runner:
                     or self.broker.total() >= self.broker.max_total):
                 continue
 
+            if (cfg.cascade_hungry_only and self.broker.count(self.symbol, side)
+                    and not s["hungry_up" if side == 1 else "hungry_dn"]):
+                continue                            # каскад - только при «голоден»
+
             stop = s["last_fd"] if side == 1 else s["last_fu"]
             stop = t if stop is None else stop
             if stop is None or (lvl - stop) * side <= 0:

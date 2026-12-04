@@ -38,7 +38,8 @@ class Position:
 class PaperBroker:
     mode = "paper"
 
-    def __init__(self, paper: dict, journal, state_path: str):
+    def __init__(self, paper: dict, journal, state_path: str, config_hash: str = ""):
+        self.config_hash = config_hash
         self.equity0 = float(paper["equity"])
         self.risk_pct = float(paper["risk_pct"])
         self.max_lev = float(paper["max_lev"])
@@ -59,12 +60,17 @@ class PaperBroker:
             return
         with open(self.state_path, encoding="utf-8") as f:
             s = json.load(f)
+        saved = s.get("mode", "paper")
+        if saved != self.mode:
+            raise RuntimeError(f"{self.state_path}: состояние режима '{saved}', а бот запущен в '{self.mode}'. "
+                               "Используйте отдельный каталог данных для каждого режима.")
         self.equity, self.next_id, self.used = s["equity"], s["next_id"], s.get("used", {})
         self.positions = [Position(**p) for p in s["positions"]]
         log.info("Состояние восстановлено: капитал %.2f, открытых позиций %d", self.equity, len(self.positions))
 
     def save(self) -> None:
-        s = {"equity": self.equity, "next_id": self.next_id, "used": self.used,
+        s = {"mode": self.mode, "config_hash": self.config_hash, "equity": self.equity,
+             "next_id": self.next_id, "used": self.used,
              "positions": [asdict(p) for p in self.positions]}
         tmp = self.state_path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:

@@ -60,6 +60,7 @@ def snapshot(raw: pd.DataFrame, cfg: Cfg, htf_rule: str | None, tf_delta: pd.Tim
         "teeth": _f(d.teeth.iloc[n]),
         "atr_prev": _f(atr_prev[n]),
         "state": state,
+        "hungry_up": bool(ex["hungry_up"][n]), "hungry_dn": bool(ex["hungry_dn"][n]),
         "htf": int(htf[n]) if htf is not None else 0,
         "ao_prev": _f(ex["ao_prev"][n]),
         "zone_prev": int(ex["zone_prev"][n]),

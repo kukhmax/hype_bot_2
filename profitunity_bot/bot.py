@@ -8,10 +8,12 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import logging
 import os
 import signal
 import tomllib
+import json
 
 from profitunity.core import Cfg
 from profitunity.data import make_synthetic
@@ -44,15 +46,18 @@ async def amain(args) -> None:
     with open(args.config, "rb") as f:
         conf = tomllib.load(f)
     mk, pp, out = conf["market"], conf["paper"], conf["output"]
-    out_dir = args.out or ("data_sim" if args.sim else out["dir"])
+    mode = "paper" if args.sim else conf.get("execution", {}).get("mode", "paper")
+    out_dir = args.out or ("data_sim" if args.sim else os.path.join(out["dir"], mode))   # paper и live не смешиваются
+    os.makedirs(out_dir, exist_ok=True)
     cfg = build_cfg(conf)
+    chash = hashlib.sha256(json.dumps({k: conf[k] for k in ("market", "strategy", "paper")},
+                                      sort_keys=True, default=str).encode()).hexdigest()[:12]
     tf = mk["timeframe"]
     notifier = Notifier(None if args.sim else os.getenv("TELEGRAM_BOT_TOKEN"),
                         None if args.sim else os.getenv("TELEGRAM_CHAT_ID"))
 
     journal = Journal(out_dir, out["excel"])
     state_path = os.path.join(out_dir, "state.json")
-    mode = "paper" if args.sim else conf.get("execution", {}).get("mode", "paper")
     conf_ex = conf["exchange"]
     ex = None
 
@@ -62,7 +67,7 @@ async def amain(args) -> None:
         data = {s: make_synthetic(args.sim_bars + 600, seed=10 + i) for i, s in enumerate(symbols)}
         feed = SimFeed(data, warmup=600)
         book_fn = None
-        broker = PaperBroker(pp, journal, state_path)
+        broker = PaperBroker(pp, journal, state_path, chash)
     else:
         symbols = mk["symbols"]
         if mode == "live":                       # реальные ордера: нужен кошелёк + приватный ключ API-кошелька
@@ -74,8 +79,8 @@ async def amain(args) -> None:
                                                   "walletAddress": wallet, "privateKey": key})
         feed = LiveFeed(conf_ex["id"], tf, use_ws=conf_ex.get("ws", True), exchange=ex)
         book_fn = feed.order_book
-        broker = (LiveBroker(pp, journal, state_path, ex, conf.get("execution", {}).get("leverage"))
-                  if mode == "live" else PaperBroker(pp, journal, state_path))
+        broker = (LiveBroker(pp, journal, state_path, ex, conf.get("execution", {}).get("leverage"), chash)
+                  if mode == "live" else PaperBroker(pp, journal, state_path, chash))
 
     await broker.init()                          # live: подтянет реальный капитал с биржи
     journal.refresh(broker.positions, broker.marks, broker.equity0)
